@@ -1,25 +1,32 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-register',
+  standalone: true,
+  imports: [FormsModule, CommonModule],
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  styleUrl: './register.component.css'
 })
 export class RegisterComponent {
   username = '';
   password = '';
   role = 'User';
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) { }
 
   register() {
     this.authService.register(this.username, this.password, this.role).subscribe(
       response => {
-        console.log('Registration Successful', response);
+        alert('Registration successful! Please login.');
+        this.router.navigate(['/login']);
       },
       error => {
-        console.error('Registration Failed', error);
+        alert(error.error?.message || 'Registration failed');
       }
     );
   }

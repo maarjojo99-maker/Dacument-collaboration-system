@@ -1,60 +1,67 @@
-# Secure-Document-Collaboration-System
-# Frontend
+# Secure Document Collaboration System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.6.
+An end-to-end secure document collaboration platform built with the MEAN stack (MongoDB, Express, Angular, Node.js).
 
-## Development server
+## Tech Stack
+- **Backend**: Node.js, Express.js
+- **Database**: MongoDB (Mongoose)
+- **Frontend**: Angular (Standalone Components)
+- **Security**: JWT, BcryptJS, RBAC Middlewares
+- **File Handling**: Multer
 
-To start a local development server, run:
+## Core Features
+1. **JWT Authentication**: Secure user registration and login.
+2. **Role-Based Access Control (RBAC)**:
+    - **Admin**: Full control over users and all documents.
+    - **User**: Manage own documents and view shared ones.
+3. **Document Management**:
+    - Upload files (PDF, DOCX, PNG, JPG) up to 5MB.
+    - Share documents with other users.
+    - Secure file access and deletion permissions.
+4. **Dashboards**: Dedicated interfaces for Admins and Users.
 
-```bash
-ng serve
+## Setup Instructions
+
+### Environment Variables
+Create a `.env` file in the `backend` folder:
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_super_secret_key
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Running the Backend
 ```bash
-ng generate component component-name
+cd backend
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### Running the Frontend
 ```bash
-ng generate --help
+cd frontend
+npm install
+npm start
 ```
 
-## Building
+## API Documentation
 
-To build the project run:
+### Auth
+- `POST /api/auth/register`: Register a new user.
+- `POST /api/auth/login`: Login and receive JWT.
 
-```bash
-ng build
-```
+### Documents
+- `GET /api/documents`: List documents (filtered by role).
+- `POST /api/documents/upload`: Upload a single file.
+- `DELETE /api/documents/:id`: Delete a document.
+- `POST /api/documents/share`: Share a document with `userId`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Users (Admin Only)
+- `GET /api/users`: List all users.
+- `PUT /api/users/:id/role`: Update user role.
+- `DELETE /api/users/:id`: Delete user.
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Assumptions & Constraints
+- MongoDB must be running locally or a cloud URI must be provided.
+- `uploads` folder is used for local file storage (for demo purposes).
+- Frontend assumes backend is running on `http://localhost:5000`.

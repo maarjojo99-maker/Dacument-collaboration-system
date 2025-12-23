@@ -1,0 +1,67 @@
+<div class="dashboard-container">
+    <header class="animate-fade">
+        <div class="user-info">
+            <h1>Admin Dashboard</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Welcome, <strong style="color: var(--secondary);">{{
+                    currentUser?.username }}</strong></p>
+        </div>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+    </header>
+
+    <section class="users-section animate-fade" style="animation-delay: 0.1s">
+        <h3>Manage Users</h3>
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users">
+                        <td><code style="cursor: pointer;" title="Click to copy"
+                                (click)="copyToClipboard(user._id)">{{ user._id | slice:0:8 }}...</code></td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.role }}</td>
+                        <td>
+                            <button class="admin-btn" (click)="changeRole(user._id, 'Admin')"
+                                *ngIf="user.role !== 'Admin'">Make Admin</button>
+                            <button class="user-btn" (click)="changeRole(user._id, 'User')"
+                                *ngIf="user.role === 'Admin'">Make User</button>
+                            <button class="delete-btn" (click)="deleteUser(user._id)">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="docs-section animate-fade" style="animation-delay: 0.2s">
+        <h3>All Documents</h3>
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Owner</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let doc of documents">
+                        <td>{{ doc.name }}</td>
+                        <td>{{ doc.owner.username }}</td>
+                        <td>
+                            <button class="delete-btn" (click)="deleteDoc(doc._id)">Delete</button>
+                            <button class="admin-btn" style="margin-left: 0.5rem;"
+                                (click)="openDoc(doc._id, doc.name)">Open</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
